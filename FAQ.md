@@ -159,12 +159,14 @@ foo = do
     Just (x + y) 
 ```
 
-Much cleaner, and sadly there's no way to add new operators or even 
-change the syntax of Python to even come close to doing this. Thus, 
-we'd be stuck with ugly monadic syntax for the rest of our lives.
+So obviously there's no real way we can do that in Python. We can't 
+add syntax to the language ourselves, not without changing much of 
+the language entirely. I think the Unit expressions I have are 
+a more direct and quick way of expressing computations without 
+taking too much of the user's time to set it up.
 
-So I chose not to go the pure Monad route unfortunately, but PyMonad 
-lives in my heart still as something that remains to be really cool.
+As much as I love the idea of Monads, I don't think I can see 
+anyone using them for anything realistic right now.
 
 # What the heck is the "collect" function?
 
