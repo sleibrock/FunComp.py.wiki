@@ -165,3 +165,27 @@ we'd be stuck with ugly monadic syntax for the rest of our lives.
 
 So I chose not to go the pure Monad route unfortunately, but PyMonad 
 lives in my heart still as something that remains to be really cool.
+
+# What the heck is the "collect" function?
+
+This is an experiment, in all honesty. I had an idea to do some filters 
+on top of a list of random numbers from _random.random_. But I realized 
+my current system has no way of actually collecting the results of this 
+function several times. It takes no arguments and it's completely impure 
+as it can't be inverted. What can one man do?
+
+There's a small set of functions that are also impure, mostly to do with 
+IO-actions, like _input_. _input_ can take optionally take in a string, 
+but you can also use it without any arguments. It also can't be inverted, 
+has side-effects, so it's also impure.
+
+So I decided to create "collect", a function that takes in a number 
+saying how many times it wants to call a function with no arguments. It's 
+good for getting me random numbers, that's for sure. Not much else 
+I can see right now though...
+
+``` python
+from random import random
+Unit(random) | collect(10000)
+# => 10k random numbers
+```
