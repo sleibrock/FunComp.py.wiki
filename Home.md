@@ -1,4 +1,4 @@
-Welcome to the Functor.py wiki!
+Welcome to the FunComp.py wiki!
 
 # Installing
 
